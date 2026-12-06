@@ -93,3 +93,12 @@ add_action( 'init', function (): void {
 	}
 	hcp_mca_login_as_rescue_redirect( $old, admin_url( 'user-edit.php?user_id=' . $target ) );
 }, 4 );
+
+/**
+ * No pop-ups while an admin is switched into a member: the consent pop-up
+ * would otherwise force the admin to answer on the member's behalf, and
+ * show-once pop-ups would be spent on a view the member never saw.
+ */
+add_filter( 'hcp_popups_context_allows', function ( bool $allows ): bool {
+	return $allows && ! hcp_mca_login_as_rescue_old_admin();
+} );
